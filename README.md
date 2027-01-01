@@ -9,6 +9,6 @@ Everybody should have a free DJ program that runs on the computer they already h
 - Map any MIDI controller or the keyboard the way you want it
 - Around sixty settings for the mixer, decks, pads, effects and look
 
-The free version is for use at home. If you play in clubs, in bars or at events, a donation gets you the full version.
+LoopFade is free for private use: at home, for practice and for recording your own mixes.
 
 Made by Skveezy. All rights reserved, the terms of use come with the program.
