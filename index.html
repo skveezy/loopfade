@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoopFade</title>
+<link rel="icon" href="slike/ikonica.png">
+<meta name="description" content="Lightweight DJ software with four decks, stems and effects. For Windows, Mac and Linux, on any PC or laptop.">
+<meta property="og:title" content="LoopFade">
+<meta property="og:description" content="Lightweight DJ software for any PC or laptop. Windows, Mac and Linux.">
+<meta property="og:image" content="https://skveezy.github.io/loopfade/slike/program.png">
+<style>
+:root{--bg:#0d1113;--panel:#14191c;--line:#272e33;--txt:#dfe6ea;--dim:#98a5ad;--acc:#3dbbff;--ink:#08141b}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--txt);font:17px/1.55 Bahnschrift,"DIN Alternate","Roboto Condensed",system-ui,sans-serif}
+.w{max-width:1120px;margin:0 auto;padding:0 28px}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+header{border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:30px;height:68px}
+header svg{width:136px;height:32px;display:block}
+nav{display:flex;gap:24px;margin-left:auto}
+nav a{color:var(--dim);text-decoration:none}nav a:hover{color:var(--txt)}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;font-weight:600;max-width:17ch;text-wrap:balance}
+h2{font-size:29px;line-height:1.2;font-weight:600;margin-bottom:12px;text-wrap:balance}
+h3{font-size:18px;font-weight:600;margin-bottom:4px}
+p{max-width:62ch}.dim{color:var(--dim)}
+.top{padding-top:64px;padding-bottom:44px}.top p{margin:20px 0 28px;font-size:19px}
+.b{display:inline-block;background:var(--acc);color:var(--ink);font-weight:600;text-decoration:none;padding:13px 22px;border-radius:5px}.b:hover{background:#68cbff}
+button.b{border:0;font:inherit;font-weight:600;cursor:pointer}button.b:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.b.two{background:#232b30;color:var(--txt)}.b.two:hover{background:#2e383e}
+.get{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:800px}.get>div{display:flex;flex-direction:column;gap:9px}.get .b{font-size:21px;line-height:1.2;padding:15px 20px 13px}.get .b span{display:block;font-size:14px;font-weight:400;margin-top:3px}.get small{color:var(--dim);font-size:14px;line-height:1.4}
+.top .after{margin:22px 0 0;font-size:15px;color:var(--dim)}
+.go{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}.go small{max-width:60ch;color:var(--dim);font-size:15px}
+img{max-width:100%;height:auto;display:block}
+.pic{border:1px solid var(--line);border-radius:6px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.idea{padding-top:76px;padding-bottom:76px}.idea p{font-size:22px;line-height:1.45;max-width:58ch}.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.side p+p{margin-top:12px}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px;margin-top:34px}.list p{color:var(--dim);font-size:16px}
+table{width:100%;border-collapse:collapse;margin-top:26px}
+th,td{text-align:left;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:20px;font-weight:600}tbody th{font-weight:400}td{width:26%}td.no{color:#63717a}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:600}details p{margin-top:10px;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:38px 0 56px;color:var(--dim)}footer .w{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center}footer img{width:150px;height:60px;object-fit:cover}
+@media(max-width:820px){.side,.list{grid-template-columns:minmax(0,1fr);gap:28px}.get{grid-template-columns:minmax(0,1fr);gap:20px}nav a:not(:last-child){display:none}section{padding:52px 0}.idea{padding-top:48px;padding-bottom:48px}.idea p{font-size:19px}.top{padding-top:44px;padding-bottom:34px}td{width:27%}table{font-size:15px}thead th{font-size:17px}.w{padding:0 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="w"><svg viewBox="0 0 128 30" width="128" height="30" role="img" aria-label="LoopFade"><g transform="translate(1.00 23) scale(0.2692)" fill="none" stroke="#fff"><path d="M6.5 -78.0V-6.5H42.0" stroke-width="13.0"/><path d="M53.50 -27.0a20.5 20.5 0 1 0 41.0 0a20.5 20.5 0 1 0 -41.0 0Z" stroke-width="13.0"/><path d="M114.50 -27.0a20.5 20.5 0 1 0 41.0 0a20.5 20.5 0 1 0 -41.0 0Z" stroke-width="13.0"/><path d="M175.50 -27.0a20.5 20.5 0 1 0 41.0 0a20.5 20.5 0 1 0 -41.0 0Z" stroke-width="13.0"/><path d="M175.5 -54.0V21" stroke-width="13.0"/><path d="M238.3 0V-75.7H277.0M238.3 -40.15H271.0" stroke-width="4.6"/><path d="M286.30 -27.0a24.7 24.7 0 1 0 49.4 0a24.7 24.7 0 1 0 -49.4 0Z" stroke-width="4.6"/><path d="M335.7 -54.0V0" stroke-width="4.6"/><path d="M351.30 -27.0a24.7 24.7 0 1 0 49.4 0a24.7 24.7 0 1 0 -49.4 0Z" stroke-width="4.6"/><path d="M400.7 -78.0V0" stroke-width="4.6"/><path d="M416.3 -27.0H465.7A24.7 24.7 0 1 0 459.06 -10.15" stroke-width="4.6"/></g></svg><nav><a href="#what">What it does</a><a href="#yours">Mapping and settings</a><a href="#versions">Free and full</a><a href="#questions">Questions</a><a href="#download">Download</a></nav></div></header>
+
+<main>
+<div class="w top">
+  <h1>Lightweight DJ software for any PC or laptop</h1>
+  <p>Four decks, stems and effects, all in front of you. LoopFade plays the songs you already have on your disk, and it is the same program on Windows, Mac and Linux.</p>
+  <div class="get" id="download">
+    <div><a class="b" data-os="win" href="download/LoopFade-Windows.exe" download>Windows<span>Download, 1.9 MB</span></a><small>Windows 10 and 11</small></div>
+    <div><a class="b" data-os="mac" href="download/LoopFade-Mac.dmg" download>Mac<span>Download, 1.4 MB</span></a><small>macOS 13 Ventura and newer, Apple chip or Intel</small></div>
+    <div><a class="b" data-os="linux" href="download/LoopFade-Linux.deb" download>Linux<span>Download, 1.0 MB</span></a><small>Ubuntu 22.04, Mint 21, Debian 12 and newer. For others, <a href="download/LoopFade-Linux.tar.gz" download>take the tar.gz</a></small></div>
+  </div>
+  <p class="after">Version 0.9, free for home use. <a href="#first">What to click the first time you open it</a></p>
+</div>
+<div class="w"><img class="pic" src="slike/program.png" width="1920" height="1009" alt="LoopFade with two songs playing, the mixer in the middle and the song list below"></div>
+
+<div class="w idea">
+  <h2>The idea</h2>
+  <p>Everybody should have a free DJ program that runs on the computer they already have, and the freedom to make it their own. Map any controller the way your hands want it, and set up the mixer, the decks and the look as you like.</p>
+</div>
+
+<section id="what"><div class="w">
+  <div class="side">
+    <div>
+      <h2>Take the vocals out while the song plays</h2>
+      <p>LoopFade splits every song into vocals, drums, bass and melody by itself. Each part has its own button and its own volume.</p>
+      <p>If you have the real stems, drop them onto the deck. LoopFade finds their place in the song and their loudness, and uses them from then on.</p>
+    </div>
+    <img class="pic" src="slike/padovi.png" alt="The four stem buttons with a volume knob above each">
+  </div>
+</div></section>
+
+<section><div class="w side">
+  <img class="pic" src="slike/mikser.png" alt="The four channel mixer with the effects next to it" style="max-width:min(440px,100%);justify-self:center">
+  <div>
+    <h2>A mixer with room for both hands</h2>
+    <p>Three band EQ, filter, auto gain and a pair of headphone buttons on every channel. Sixteen effects follow the beat, and echo and reverb ring out when you pull the fader down.</p>
+    <p>Hold an instant roll for as long as you want. When you let go, the song goes on from where it would have been.</p>
+  </div>
+</div></section>
+
+<section id="yours"><div class="w side">
+  <div>
+    <h2>Map it and set it up your way</h2>
+    <p>Mapping works like setting keys in a game. Click something on the screen, touch a button, knob or wheel on your controller, and they are tied together. The keyboard works the same way, and you can keep as many maps as you want.</p>
+    <p>Around sixty choices cover the rest: how the EQ cuts, how the crossfader feels, what a new song does to the deck, which hot cues you get, colours, waves and fader caps.</p>
+  </div>
+  <img class="pic" src="slike/podesavanja.png" alt="The settings window with the choices for the decks">
+</div></section>
+
+<section><div class="w">
+  <h2>What else is in it</h2>
+  <div class="list">
+    <div><h3>Sync that stays</h3><p>Tempo and beat follow the leading deck, and a new song does not switch it off. Key sync moves the song to a key that fits.</p></div>
+    <div><h3>Hot cues, loops, sampler</h3><p>24 hot cues and 24 saved places or loops for every song, beat jump, slip, loop roll and your own sounds on eight pads.</p></div>
+    <div><h3>Your folders, as they are</h3><p>Add a folder and see it with everything inside. Tempo, beat grid and key are measured for you. Files never move.</p></div>
+    <div><h3>One program, two sizes</h3><p>Two decks or four, and two layouts: one for a laptop, one for a big screen on the desk.</p></div>
+    <div><h3>Sound where you want it</h3><p>Speakers and headphones on one card or two, or every deck to its own output for a mixer outside. Record the set to WAV.</p></div>
+    <div><h3>Ready for the night</h3><p>A playing deck is locked, the time blinks before a song ends, and songs you already played turn darker in the list.</p></div>
+  </div>
+  <img class="pic" src="slike/cetiri.png" width="1920" height="1009" alt="LoopFade with four decks" style="margin-top:48px">
+</div></section>
+
+<section id="versions"><div class="w">
+  <h2>Free and full</h2>
+  <p>The free version is the whole program from the pictures above, for use at home. If you play in clubs, in bars or at events, donate over PayPal and the full version is yours. You choose how much.</p>
+  <table>
+    <thead><tr><th></th><th>Free</th><th>Full</th></tr></thead>
+    <tbody>
+      <tr><th>At home, practice, recording your mixes</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th>Clubs, bars, events</th><td class="no">No</td><td>Yes</td></tr>
+      <tr><th>Two and four decks, mixer, effects</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th>Stems, hot cues, loops, sampler</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th>MIDI controllers, recording</th><td>Yes</td><td>Yes</td></tr>
+      <tr><th>Turntables and CD players with timecode</th><td class="no">No</td><td class="no">Not yet, in the works</td></tr>
+      <tr><th>Who may use it</th><td>Anybody, pass it on as it is</td><td>Only you, the one who donated</td></tr>
+    </tbody>
+  </table>
+  <form class="go" id="pay" action="https://www.paypal.com/donate" method="post" target="_blank" style="margin-top:30px">
+    <input type="hidden" name="business"><input type="hidden" name="item_name" value="LoopFade"><input type="hidden" name="currency_code" value="EUR">
+    <button class="b">Donate with PayPal</button><small>For now both versions are the same file. Your donation gives you the right to play out with it, and the PayPal receipt is your proof.</small>
+  </form>
+</div></section>
+
+<section id="questions"><div class="w">
+  <h2>Questions</h2>
+  <details id="first" open><summary>Windows or Mac warns me the first time. What do I click?</summary><p>They warn about every program without a paid certificate, and they ask only once. Download LoopFade only from this page.</p><p><b>Windows:</b> click More info, then Run anyway.</p><p><b>Mac:</b> drag LoopFade into Applications and open it. When the warning shows up, open System Settings, Privacy &amp; Security, go down and click Open Anyway.</p><p><b>Linux:</b> there is no warning. Open the file you downloaded and click Install.</p></details>
+  <details><summary>I donated. What now?</summary><p>Keep the PayPal receipt and play. There is no code to type in and nothing else to download. The full version is only for the person who donated, on every computer you use yourself.</p></details>
+  <details><summary>Something does not work. Where do I write?</summary><p><a href="https://github.com/skveezy/loopfade/issues">Write it here</a>, with your system and what you clicked before it happened.</p></details>
+  <details><summary>Which files does it play?</summary><p>MP3, WAV, AIFF, FLAC, M4A and AAC, and WMA on Windows.</p></details>
+  <details><summary>Does it need the internet or an account?</summary><p>No. Your library, settings and recordings stay on your computer, and LoopFade sends nothing anywhere.</p></details>
+  <details><summary>How do I remove it?</summary><p>On Windows under Installed apps, on a Mac by moving it to the Trash, on Linux where you installed it. Your songs always stay where they are.</p></details>
+</div></section>
+</main>
+
+<footer><div class="w"><span>Made by</span><img src="slike/logo.webp" alt="Skveezy"><span style="margin-left:auto">LoopFade comes without warranty. The terms of use come with the download.</span></div></footer>
+<script>
+// the address is put together only when somebody clicks, so that robots do not collect it
+document.getElementById('pay').onsubmit = e => { e.target.business.value = ['skveezypromo', 'gmail.com'].join(String.fromCharCode(64)); };
+// the button for this computer stays blue, the other two step back
+const ua = navigator.userAgent, os = /Windows/.test(ua) ? 'win' : /Macintosh/.test(ua) && navigator.maxTouchPoints < 2 ? 'mac' : /Linux/.test(ua) && !/Android/.test(ua) ? 'linux' : '';
+if (os) for (const a of document.querySelectorAll('.get .b')) a.classList.toggle('two', a.dataset.os !== os);
+</script>
+</body>
+</html>
