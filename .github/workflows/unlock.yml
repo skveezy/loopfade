@@ -1,0 +1,37 @@
+name: Unlock Pro
+
+# Every ten minutes: looks for donations with a LoopFade code and unlocks LoopFade Pro for them. What it does is in .github/unlock.mjs.
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unlock
+
+jobs:
+  unlock:
+    if: github.repository == 'skveezy/loopfade'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            .github
+            unlock
+      - run: node .github/unlock.mjs
+        env:
+          STREAMLABS_TOKEN: ${{ secrets.STREAMLABS_TOKEN }}
+          PRO_KEY: ${{ secrets.PRO_KEY }}
+      - if: always()
+        run: |
+          if [ ! -d unlock ]; then exit 0; fi
+          git add unlock
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='LoopFade' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -q -m 'Unlock'
+          git pull -q --rebase
+          git push -q
