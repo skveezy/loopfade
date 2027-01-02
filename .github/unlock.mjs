@@ -12,11 +12,11 @@ if (sha(Buffer.concat([Buffer.from('loopfade key '), key])).toString('hex').slic
 // the codes in one message; the last sign of a code is made from the others, so an ordinary word is never taken for a code
 const codes = text => [...String(text || '').toUpperCase().matchAll(/LF((?:[\s\-\u2010-\u2015]*[0-9A-Z]){16})/g)].map(m => m[1].replace(/[^0-9A-Z]/g, '').replace(/O/g, '0').replace(/[IL]/g, '1')).filter(c => AB[sha('loopfade check ' + c.slice(0, 15))[0] % 32] === c[15]);
 
-let down = '';
+let down = '', why = '';
 async function page(before) {
   for (let k = 0; ; k++) {
     let r; try { r = await fetch(`${API}?limit=100${before ? '&before=' + before : ''}`, { headers: { Authorization: 'Bearer ' + token, Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' }, signal: AbortSignal.timeout(20000) }); } catch { r = { status: 0 }; }
-    if (r.status === 200) return (await r.json()).data || []; if (r.status === 401 || r.status === 403) return null; if (k === 2) { down = r.status || 'no connection'; return []; } await new Promise(f => setTimeout(f, 5000));
+    if (r.status === 200) return (await r.json()).data || []; if (r.status === 401 || r.status === 403) { const t = await r.text(); let m = 'a web page, not an answer'; try { const j = JSON.parse(t); m = String(j.message || j.error_description || j.error || 'no reason given').slice(0, 120); } catch {} why = `${r.status}, ${m}`; return null; } if (k === 2) { down = r.status || 'no connection'; return []; } await new Promise(f => setTimeout(f, 5000));
   }
 }
 
@@ -28,4 +28,4 @@ for (const c of new Set(list.flatMap(d => codes(d.message)))) {
 }
 // one change a month keeps the timer alive: GitHub stops timers in places where nothing happens for 60 days
 const now = { ok, month: new Date().toISOString().slice(0, 7) }; if (was.ok !== now.ok || was.month !== now.month) writeFileSync('unlock/state.json', JSON.stringify(now) + '\n');
-console.log(ok ? down ? `Streamlabs did not answer (${down}), the next run tries again` : 'Done' : 'Streamlabs does not accept the token any more. Make a new one and put it into the secret STREAMLABS_TOKEN'); if (!ok && was.ok !== false) process.exitCode = 1;  // fails once, so one mail comes and not one every ten minutes
+console.log(ok ? down ? `Streamlabs did not answer (${down}), the next run tries again` : 'Done' : `Streamlabs does not accept the token (${why}). Make a new one and put it into the secret STREAMLABS_TOKEN`); if (!ok && was.ok !== false) process.exitCode = 1;  // fails once, so one mail comes and not one every ten minutes
